@@ -1,0 +1,69 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "baysoz-tailcanon"
+version = "1.0.0"
+description = "Deterministic offline tail-sampling policy conformance oracle with SARIF CI gates — Baysöz Labs <baysozlabs@proton.me>"
+readme = "README.md"
+requires-python = ">=3.13"
+license = "MIT"
+authors = [{ name = "Baysöz Labs", email = "baysozlabs@proton.me" }]
+maintainers = [{ name = "Baysöz Labs", email = "baysozlabs@proton.me" }]
+keywords = [
+  "observability",
+  "opentelemetry",
+  "tail-sampling",
+  "sarif",
+  "sre",
+  "baysöz-labs",
+]
+classifiers = [
+  "Development Status :: 5 - Production/Stable",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "Intended Audience :: System Administrators",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: System :: Monitoring",
+]
+dependencies = ["PyYAML>=6.0.2"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.3"]
+
+[project.scripts]
+baysoz-tailcanon = "baysoz_tailcanon.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/yazilimbaysoz-svg/baysoz-tailcanon"
+Source = "https://github.com/yazilimbaysoz-svg/baysoz-tailcanon"
+Issues = "https://github.com/yazilimbaysoz-svg/baysoz-tailcanon/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/baysoz_tailcanon"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+target-version = "py313"
+line-length = 120
+exclude = [".venv", ".git", "__pycache__", ".pytest_cache", ".ruff_cache"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "S", "B"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S101"]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+
+[tool.tailcanon]
+attribution = "Baysöz Labs <baysozlabs@proton.me>"
+organization = "Baysöz Labs"
+contact = "baysozlabs@proton.me"

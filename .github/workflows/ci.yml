@@ -1,0 +1,49 @@
+# Baysöz Labs <baysozlabs@proton.me> — CI for baysoz-tailcanon
+
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  zero-defect:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+
+      - name: Set up Python 3.13
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: "3.13"
+
+      - name: Install uv and tools
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install uv ruff semgrep pytest
+
+      - name: Create environment and install package
+        run: |
+          uv venv
+          uv pip install -e .
+          uv pip install pytest
+
+      - name: Tests
+        run: uv run pytest -q
+
+      - name: Ruff static analysis
+        run: ruff check --select E,F,W,S,B .
+
+      - name: Semgrep security scan
+        run: semgrep --config p/default --error .
+
+      - name: Adversarial CLI smoke test
+        run: |
+          uv run baysoz-tailcanon --version
+          uv run baysoz-tailcanon --help
